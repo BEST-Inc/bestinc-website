@@ -198,9 +198,6 @@
               </div>
             </sc-for>
           </div>
-          <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-            <div style="font: var(--text-caption); color: var(--gold-700); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-full); padding: 4px 12px; align-self: flex-start">Google and HomeStars reviews, verbatim. Names shortened to first name and last initial.</div>
-          </sc-if>
         </div>
       </div>
 
@@ -232,7 +229,7 @@
           <sc-if value="{{ form.hasMsg }}" hint-placeholder-val="{{ false }}">
             <div role="status" style="font: var(--text-body-sm); font-weight: 600; color: {{ form.msgColor }}; text-wrap: pretty">{{ form.msg }}</div>
           </sc-if>
-          <div style="font: var(--text-caption); color: var(--text-tertiary)">We reply within the hour during business hours. <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}"><span style="color: var(--gold-700)">(Draft, confirm reply time.)</span></sc-if></div>
+          <div style="font: var(--text-caption); color: var(--text-tertiary)">We reply within the hour during business hours.</div>
         </div>
       </div>
 
@@ -339,9 +336,6 @@
                 </sc-for>
               </div>
               <x-import component-from-global-scope="BlueElectricalDesignSystem_b25a0d.Button" size="md" on-click="{{ go.contact }}" hint-size="160px,44px">Get an exact price</x-import>
-              <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-                <div style="font: var(--text-caption); color: var(--gold-700); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-full); padding: 4px 12px; align-self: flex-start">Draft pricing, confirm before publishing</div>
-              </sc-if>
             </div>
           </sc-if>
         </div>
@@ -389,9 +383,6 @@
         </div>
       </div>
       <div style="max-width: 1200px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 28px">
-        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-          <div style="font: var(--text-caption); color: var(--gold-700); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-full); padding: 4px 12px; align-self: flex-start">Google and HomeStars reviews, verbatim. Names shortened to first name and last initial.</div>
-        </sc-if>
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
           <sc-for list="{{ reviews }}" as="r" hint-placeholder-count="6">
             <div style="background: var(--neutral-0); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); padding: 24px; display: flex; flex-direction: column; gap: 14px">
@@ -432,9 +423,6 @@
         </div>
       </div>
       <div style="max-width: 1200px; margin: 0 auto; width: 100%; box-sizing: border-box; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 40px">
-        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-          <div style="font: var(--text-caption); color: var(--gold-700); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-full); padding: 4px 12px; align-self: flex-start">Draft bios and stats. Replace with real details and photos.</div>
-        </sc-if>
         <sc-for list="{{ team }}" as="m" hint-placeholder-count="2">
           <div style="background: var(--neutral-0); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); box-shadow: var(--shadow-sm); overflow: hidden; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
             <div style="position: relative; min-height: 360px; background: var(--neutral-100)">
@@ -473,9 +461,6 @@
         <div style="position: relative; width: 100%; height: 300px; border-radius: var(--radius-md); overflow: hidden; background: var(--neutral-100)">
           <iframe title="Map of Calgary and area served by Blue Electrical" src="https://www.google.com/maps?q=Calgary,+AB&amp;z=9&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0"></iframe>
         </div>
-        <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-          <div style="font: var(--text-caption); color: var(--gold-700); background: var(--gold-50); border: 1px solid var(--gold-200); border-radius: var(--radius-full); padding: 4px 12px; align-self: flex-start">Draft list, confirm communities before publishing</div>
-        </sc-if>
         <sc-for list="{{ areaGroups }}" as="group" hint-placeholder-count="5">
           <div style="display: flex; flex-direction: column; gap: 12px">
             <div style="display: flex; align-items: baseline; gap: 10px">
@@ -548,7 +533,7 @@
           <sc-if value="{{ form.hasMsg }}" hint-placeholder-val="{{ false }}">
             <div role="status" style="font: var(--text-body-sm); font-weight: 600; color: {{ form.msgColor }}; text-wrap: pretty">{{ form.msg }}</div>
           </sc-if>
-          <div style="font: var(--text-caption); color: var(--text-tertiary)">We reply within the hour during business hours. <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}"><span style="color: var(--gold-700)">(Draft, confirm reply time.)</span></sc-if></div>
+          <div style="font: var(--text-caption); color: var(--text-tertiary)">We reply within the hour during business hours.</div>
         </div>
         <div style="display: flex; flex-direction: column; gap: 28px">
           <div style="display: flex; flex-direction: column; gap: 18px">
@@ -573,9 +558,6 @@
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Monday to Friday</span><span style="font-weight: 600">7 am to 4:30 pm</span></div>
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Saturday</span><span style="font-weight: 600">By appointment</span></div>
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Sunday</span><span style="font-weight: 600">Closed</span></div>
-            <sc-if value="{{ showDraft }}" hint-placeholder-val="{{ true }}">
-              <div style="font: var(--text-caption); color: var(--gold-700)">Draft hours, confirm before publishing.</div>
-            </sc-if>
           </div>
           <div style="background: var(--feedback-danger-bg); border-radius: var(--radius-md); padding: 20px 24px; display: flex; align-items: flex-start; gap: 14px">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--feedback-danger-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
@@ -871,9 +853,9 @@ class Component extends DCLogic {
     const reviews = reviewData.map(([name, meta, text]) => ({ name, meta, text, initials: name.replace('Mrs. ', '').split(' ').map(w => w[0]).join('').slice(0, 2) }));
 
     const team = [
-      { id: 'andrew', photo: 'assets/photos/andrew-chandelier-install.jpg', name: 'Andrew', role: 'Owner and Master Electrician', bio: 'Andrew has 32 years in the trade, and he is still learning things today! He started Blue Electrical after years of residential and commercial work across Calgary. He oversees every job, makes sure every permit is pulled, and is the one who answers when something goes wrong. The disaster-preparedness side of the business, generators and off-grid power, grew out of his own interest in it.',
-        stats: [['Years in trade', '32'], ['Licence', 'Master Electrician'], ['Specialty', 'Panels and backup power'], ['Vehicle', 'White Van'], ['Based in', 'Southeast Calgary'], ['Off the clock', 'Draft: fun fact here']] },
-      { id: 'harold', photo: 'assets/photos/heat-reflective-blinds.jpg', name: 'Harold', role: 'Office and dispatch', bio: 'Harold runs the office. He picks up the phone, books the visits, keeps the schedule honest, and sends the quotes out. If you have called the shop, you have talked to Harold.',
+      { id: 'andrew', photo: 'assets/photos/andrew-chandelier-install.jpg', name: 'Andrew', role: 'Owner and Master Electrician', bio: 'Andrew has 32 years in the trade, and he is still learning things today. He started Blue Electrical after years of residential and commercial work across Calgary. He oversees every job, makes sure every permit is pulled, and is the one who answers when something goes wrong. The disaster-preparedness side of the business, generators and off-grid power, grew out of his own interest in it.',
+        stats: [['Years in trade', '32'], ['Licence', 'Master Electrician'], ['Specialty', 'Panels and backup power'], ['Vehicle', 'White Van'], ['Based in', 'Southeast Calgary'], ['Off the clock', 'Creating literary masterpieces and masterful game strategies']] },
+      { id: 'harold', photo: 'assets/photos/harold.jpg', name: 'Harold', role: 'Office and dispatch', bio: 'Harold runs the office. He picks up the phone, books the visits, keeps the schedule honest, and sends the quotes out. If you have called the shop, you have talked to Harold.',
         stats: [['Customer Service Experience', 'Over 20 years'], ['Role', 'Administration and Sun Control'], ['Specialty', 'Getting you a call back within the hour'], ['Based in', 'Calgary'], ['Reach him', phone], ['Off the clock', 'Dance to Vinyl with Kids']] }
     ].map(m => ({ ...m, stats: m.stats.map(([k, v]) => ({ k, v })) }));
 
