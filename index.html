@@ -811,9 +811,16 @@ class Component extends DCLogic {
         covers: ['Hot tub and swim spa GFCI circuits', 'Detached garage feeds and sub-panels', 'EV charger circuits and 14-50 receptacles', 'Welder and compressor circuits', 'Heated driveway and exterior receptacles'],
         price: ['Hot tub circuit', '$650', '$1,400', 'Range depends on distance from the panel, trenching or conduit needs, and whether the panel has room.', ['Labour', 'GFCI breaker and disconnect', 'Wiring']],
         faqs: [['Does my panel have room for a hot tub?', 'Usually a 60 amp two-pole breaker. If the panel is full or under 100 amps, it may need an upgrade first. We check before quoting.'], ['Can you trench to the garage?', 'Yes. We trench and run conduit or direct-burial cable, then set a sub-panel in the garage.']],
-        related: ['panel', 'led', 'generators'] }
+        related: ['panel', 'led', 'generators'] },
+      { id: 'blinds', name: 'Energy-Saving Roller Blinds', icon: 'blinds', blurb: 'Heat-reflective roller blinds that cut heating and cooling costs and control the light in a room.',
+        lead: 'Windows are where a building loses heat in winter and gains it in summer. Our roller blinds have a reflective backing that pushes heat back where it came from, so the furnace and the air conditioner work less. They also take the glare off screens without shutting out the view.',
+        coversTitle: 'Lower energy bills, better light',
+        covers: ['Heat-reflective roller blinds that lower heating and cooling costs', 'Solar screen fabrics that cut glare and keep the view', 'Light control for offices, living rooms, and bedrooms', 'Measuring, supply, and installation for homes and offices', 'Fitted to each window for a clean, finished look'],
+        price: null,
+        faqs: [['How do the blinds lower energy costs?', 'The backing reflects heat. In summer it keeps the sun\'s heat outside, so the air conditioning runs less. In winter it holds the room\'s heat in instead of losing it through the glass.'], ['Will I still be able to see out?', 'Yes, with a solar screen fabric. It takes the glare off monitors and TVs and still lets you see outside.'], ['Do you do offices and commercial spaces?', 'Yes. We fit out single rooms and whole floors, and can match fabric across every window.'], ['How is it priced?', 'Each job is quoted after we measure. Price depends on the number and size of the windows, and the fabric you choose.']],
+        related: ['led', 'commercial', 'repairs'] }
     ];
-    const svcPhotos = {"panel":"panel-interior","generators":"outdoor-panel","led":"alcove-light","repairs":"tidy-wiring","commercial":"pub-lighting","hottub":"outdoor-post-outlet"};
+    const svcPhotos = {"panel":"panel-interior","generators":"outdoor-panel","led":"alcove-light","repairs":"tidy-wiring","commercial":"pub-lighting","hottub":"outdoor-post-outlet","blinds":"heat-reflective-blinds"};
     svcData.forEach(s => { s.photo = 'assets/photos/' + svcPhotos[s.id] + '.jpg'; });
     const byId = Object.fromEntries(svcData.map(s => [s.id, s]));
     const slug = s => s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
