@@ -45,6 +45,9 @@
         <span style="font: var(--text-body-sm); color: var(--text-on-dark-secondary)">Done right the first time. Built to last.</span>
       </div>
     </div>
+    <sc-if value="{{ hours.holiday }}" hint-placeholder-val="{{ false }}">
+      <div role="note" style="background: var(--gold-500); color: var(--neutral-900); padding: 10px 24px; text-align: center; font: var(--text-body-sm); font-weight: 600; text-wrap: balance">{{ hours.holidayMsg }}</div>
+    </sc-if>
     <div style="background: var(--neutral-0); border-bottom: 1px solid var(--border-subtle); padding: 12px 24px">
       <div style="max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 24px">
         <a href="/" onClick="{{ go.home }}" aria-label="Blue Electrical home" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text-primary)" style-hover="text-decoration: none">
@@ -558,6 +561,9 @@
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Monday to Friday</span><span style="font-weight: 600">7 am to 4:30 pm</span></div>
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Saturday</span><span style="font-weight: 600">By appointment</span></div>
             <div style="display: flex; justify-content: space-between; gap: 12px; font: var(--text-body-sm)"><span>Sunday</span><span style="font-weight: 600">Closed</span></div>
+            <sc-if value="{{ hours.holiday }}" hint-placeholder-val="{{ false }}">
+              <div style="border-top: 1px solid var(--border-subtle); padding-top: 12px; font: var(--text-body-sm); font-weight: 600; color: var(--text-primary); text-wrap: pretty">{{ hours.holidayMsg }}</div>
+            </sc-if>
           </div>
           <div style="background: var(--feedback-danger-bg); border-radius: var(--radius-md); padding: 20px 24px; display: flex; align-items: flex-start; gap: 14px">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="var(--feedback-danger-text)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex: none; margin-top: 2px"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"></path><path d="M12 9v4"></path><path d="M12 17h.01"></path></svg>
@@ -731,13 +737,20 @@ class Component extends DCLogic {
 
   hoursInfo() {
     const H = { 1: [420, 990], 2: [420, 990], 3: [420, 990], 4: [420, 990], 5: [420, 990], 6: [540, 870] };
+    // Holiday mode: closed from HOLIDAY.from until HOLIDAY.reopen (Calgary dates, YYYY-MM-DD).
+    // Turns itself off on the reopen date. Set HOLIDAY to null to disable early.
+    const HOLIDAY = { from: '2026-12-20', reopen: '2027-01-07', reopenLabel: 'January 7' };
     const names = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-    let day, mins;
+    let day, mins, ymd;
     try {
-      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Edmonton', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(this.state.now).map(x => [x.type, x.value]));
+      const p = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Edmonton', year: 'numeric', month: '2-digit', day: '2-digit', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(this.state.now).map(x => [x.type, x.value]));
       day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
       mins = (+p.hour % 24) * 60 + +p.minute;
-    } catch (e) { day = this.state.now.getDay(); mins = this.state.now.getHours() * 60 + this.state.now.getMinutes(); }
+      ymd = p.year + '-' + p.month + '-' + p.day;
+    } catch (e) { const n = this.state.now; day = n.getDay(); mins = n.getHours() * 60 + n.getMinutes(); ymd = n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0'); }
+    if (HOLIDAY && ymd >= HOLIDAY.from && ymd < HOLIDAY.reopen) {
+      return { open: false, holiday: true, holidayMsg: 'We\u2019re closed for the holidays until ' + HOLIDAY.reopenLabel + '. Leave a message and we\u2019ll be happy to schedule your service call in the new year.', status: 'Closed for the holidays', detail: 'Back ' + HOLIDAY.reopenLabel + '. Leave a message.', color: 'var(--gold-500)', ring: 'rgba(212,166,40,0.25)' };
+    }
     const fmt = m => { const hr = Math.floor(m / 60), mn = m % 60, h12 = ((hr + 11) % 12) + 1; return h12 + (mn ? ':' + String(mn).padStart(2, '0') : '') + (hr < 12 ? ' a.m.' : ' p.m.'); };
     const today = H[day];
     if (today && mins >= today[0] && mins < today[1]) {
